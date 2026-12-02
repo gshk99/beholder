@@ -1,0 +1,22 @@
+{
+  "name": "RED OS docker image",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspace/src",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace/src,type=bind,consistency=cached",
+  "remoteUser": "1000",
+  "remoteEnv": {
+    "GOPATH": "/workspace/go",
+    "GOCACHE": "/workspace/home/.cache/go-build",
+    "PATH": "${containerEnv:PATH}:/workspace/go/bin"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go"
+      ]
+    }
+  }
+}
